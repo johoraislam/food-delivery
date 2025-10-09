@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { assets } from "../assets/assets";
-import { Link, useLocation } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 
 const Navbar = ({ setShowLogin }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -45,7 +45,9 @@ const Navbar = ({ setShowLogin }) => {
         <div className="hidden md:flex gap-4 items-center">
           <img className="w-6 h-6 cursor-pointer" src={assets.search_icon} alt="Search" />
           <div className="relative cursor-pointer">
-            <img className="w-6 h-6" src={assets.basket_icon} alt="Cart" />
+            <NavLink to="/cart">
+              <img className="w-6 h-6" src={assets.basket_icon} alt="Cart" />
+            </NavLink>
             <div className="absolute -top-2 -right-2 bg-blue-700 w-3 h-3 rounded-full"></div>
           </div>
           <button
